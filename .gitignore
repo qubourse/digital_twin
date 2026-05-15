@@ -1,0 +1,61 @@
+# Secrets et config locale (ne pas versionner)
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Éditeurs / IDE
+.idea/
+*.swp
+*.swo
+*~
+
+# Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+develop-eggs/
+eggs/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+hypothesis/
+
+# Node / frontend (Vite)
+node_modules/
+frontend/dist/
+*.local
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.vite/
+
+# Logs
+logs/
+*.log
+
+# Docker / volumes locaux (si utilisés)
+*.pid

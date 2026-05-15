@@ -1,0 +1,5 @@
+# Par défaut : stack **production** (voir docker-compose.prod.yml).
+# Développement avec reload : docker compose -f docker-compose.dev.yml up --build
+
+include:
+  - docker-compose.prod.yml

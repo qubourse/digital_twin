@@ -1,11 +1,6 @@
 # Digital Twin — démarrage POC
 
-Assistant personnel / double numérique : vision détaillée dans [README Projet Assistant.md](README%20Projet%20Assistant.md).
-
-## Documentation
-
-- [docs/FEATURES.md](docs/FEATURES.md) — fonctionnalités taguées **POV** / **Plus tard**
-- [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) — index de la documentation technique
+Assistant personnel / double numérique.
 
 ## Prérequis
 
@@ -52,18 +47,6 @@ Sans clé API, le chat répond en **mode stub**. Avec `OPENAI_API_KEY`, les appe
 
 En **production**, le build frontend utilise l’argument `VITE_API_BASE_URL` (`.env` racine avant `docker compose build`). En **dev** Docker, `VITE_API_BASE_URL` est injectée au **runtime** dans le service `web`.
 
-### Docker et MCP
-
-- L’image API inclut **Node.js** (pour `npx` / serveurs MCP stdio). Au premier démarrage, si `/app/mcp.servers.json` est absent, l’entrypoint copie un fichier **vide** (`{"mcpServers":{}}`) depuis l’image.
-- Pour activer des serveurs : `cp mcp.servers.json.example mcp.servers.json`, renseigner `.env` (`MCP_ENABLED=true`, secrets), puis **décommenter** le volume `./mcp.servers.json:/app/mcp.servers.json:ro` dans [`docker-compose.dev.yml`](docker-compose.dev.yml) ou [`docker-compose.prod.yml`](docker-compose.prod.yml) afin de monter votre fichier (évite d’embarquer des secrets dans l’image).
-- `MCP_CONFIG_PATH` par défaut : `/app/mcp.servers.json` dans les fichiers Compose.
-
-### OAuth2 Gmail (multi-utilisateur)
-
-- Variables `GOOGLE_OAUTH_*`, `OAUTH_REDIRECT_BASE_URL`, `OAUTH_TOKEN_ENCRYPTION_KEY`, `OAUTH_STATE_SECRET`, `OAUTH_FRONTEND_SUCCESS_URL` — voir [`.env.example`](.env.example).
-- Déclarer dans Google Cloud Console la **redirect URI** : `{OAUTH_REDIRECT_BASE_URL}/v1/integrations/google/callback` (URL atteignable par le navigateur, ex. `http://localhost:8000/...`).
-- Page UI : [http://localhost:5173/integrations](http://localhost:5173/integrations) (dev) ou [http://localhost:8081/integrations](http://localhost:8081/integrations) (prod Docker) pour connecter Gmail ; le chat envoie automatiquement l’en-tête `X-User-Id` (UUID stocké dans le navigateur) pour charger les outils Gmail de cet utilisateur.
-
 Arrêt : `docker compose down` (ajoutez `-v` pour supprimer les volumes : `pgdata` en prod, `pgdata_dev` en dev).
 
 Au démarrage du conteneur `api`, **Alembic** applique automatiquement les migrations (`alembic upgrade head`). Hors Docker, depuis `backend/` avec `DATABASE_URL` exportée :
@@ -109,7 +92,7 @@ uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 - `backend/` — API FastAPI
 - `frontend/` — UI React (Vite), premiers écrans branchés sur l’API
 - `docs/` — features, index documentation
-- `packages/` — emplacements réservés (RAG, mémoire, MCP)
+- `packages/` — emplacements réservés (RAG, mémoire)
 
 ## Frontend (développement local)
 

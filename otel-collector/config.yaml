@@ -1,0 +1,28 @@
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+
+exporters:
+  otlphttp/betterstack:
+    endpoint: https://${env:BETTERSTACK_INGESTING_HOST}
+    headers:
+      Authorization: "Bearer ${env:BETTERSTACK_SOURCE_TOKEN}"
+    compression: gzip
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlphttp/betterstack]
+    logs:
+      receivers: [otlp]
+      processors: [batch]
+      exporters: [otlphttp/betterstack]
